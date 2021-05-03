@@ -4,17 +4,105 @@
 | 1 | `POST /users/:id` | userId로 로그인한다. | OAuth로 변경 예정 ( ex. userId = 1, 2, 3... ) |
 | 2 | `GET /matches` | 팀의 매칭 목록을 가져온다 | 
 | 3 | `POST /teams/:id` | 참여하고 싶은 팀을 선택한다. | teamId는 `GET /matches` 요청에서 확인할 수 있다, 가능여부가 boolean으로 오며, true(선택가능)일 경우 gameId도 함께 전달된다 |
-| 4 | `GET /games/:id/current | 해당 게임의 현재 상태가 전달된다 |
-| 5 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 |
-| 7 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
-| 8 | `GET /games/:id/players' | 선수명단팝업가져오기 | 
+| 4 | `GET /games/:id/current` | 해당 게임의 현재 상태가 전달된다 |
+| 5 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 | 선수의 정보가 request에 포함 | 
+| 6 | `POST /games/:id/
+| 6 | `POST /games/:id/score` | 공격팀에서 점수를 득했을 경우 | 득한 정보가 request에 포함 |
+| 7 | `POST /games/:id/ | 게임이 다음회차로 넘어갈 경우(공격-수비 바뀔경우) | 
+| 8 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
+| 9 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
 
-## 0. 수정내용 
+## 2. `GET /matches`
+```
+{   
+    "matches" : [
+        {
+           "id" : 1,
+           "home" :  {
+               "name" : "hanwha"
+            },
+            "away" : {
+                "name" : "doosan"
+             },
+        },
+        {
+            "id" : 2,
+            "home" :  {
+                "name" : "kia"
+            },
+            "away" : {
+                "name" : "samsung"
+            },
+        },
+        {
+            "id" : 3,
+            "home" : {
+                "team_name" : "lotte"
+            }
+            "away" : {
+                "team_name" : "lg"
+            }
+        }
+    ]
+}   
+```
+
+## 3 `POST /teams/{team_name}`
+- 참여 가능시 
+```
+ "select_status": true,
+ "game_id": 1
+```
+- 불가시 
+```
+ "select_status" : false
+```
+
+## 4 `GET /games/:id/current`
+{   
+    "game_info" {
+         "current_inning": : 1,
+         "frame" : "top"
+    },
+    "defense_team" : {
+         "team_name" : "hanwha"
+         "field" : "home" 
+         "score" : 0,
+         "pitcher" : {
+              "id" : 1, 
+              "name" : "김광진" 
+          }
+    },
+    "away_team" : {
+        "team_name" : "doosan",
+        "field" : "away" 
+        "score" : 0,
+        "batter" : [
+            {
+               "id" : 10,
+               "name" : "김광진",
+            }
+    }
+}
+
+- 득점 했을 때 점수 득점 -> 
+- 게임 아웃 요청 있을 때 -> 
+
+
+- 우리과 관리할 데이터 : 몇회말 멸최초 / 회차별 점수 // 선수별 타율 
+- 우리가 몰라도 되는 것 : 주자들 어디에 있나. SBO 각각 몇 개 있는가 
+
+
+## 수정내용 
 - 1) 공격의 경우에도 현재상태를 보여주는 방식이 되어 둘다 같은 url을 사용할 수 있을 것 같다 
    - 단, 어떻게 시간차를 두고 공격 게임을 아웃될 때까지 진행할지는 미해결 
    - 일단은 get 요청을 하는 것을 할 때마다 공격팀에서 하는 pitch로 생각 
 
 ##  비비와 상의할 것 
+- DB에 저장할 게임 데이터의 범위 
+  - 회차별 점수 
+- DB에 저장할 선수 데이터 
+  - 선수별 타율 
 - (상세점수팝업, 선수명단팝업) 실시간으로 score와 선수 명단을 확인해야 하기 때문에 offense에 한 번에 게임의 결과가 전달되면 안될 것 같습니다. 
    -  이 부분 어떻게 할지 고민   
 - game repository는 필요할 것 같습니다. 요구사항에도 게임의 진행사항을 저장하라는 말과 함께 game이 저장되지 않을 경우 어떻게 데이터를 주고 받을지 감이 오지 않습니다. 
