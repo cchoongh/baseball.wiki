@@ -10,15 +10,22 @@
 - HTTP body - (팀 선택 가능하면)true, 게임id
 
 ## 3. 게임 진행
+
 현재 게임 상황 조회하기
-- GET `/game/{게임id}`
-(수비) 
-- pitch 
-- 
-(공격)
-- 스트라이크/볼/안타
+
+### 3.1 수비일 경우 
+
+- GET `/game/defense` 
+- POST `/game/defense/pitch` 
+
+### 3.2 공격일 경우 
+
+- GET `/game/offense`
 
 
+## 4. 상세 점수 얻기
+ 
+- GET `/game/score`
 
-## 
-- 
+## 5. 선수명단 가져오기 
+- GET `/game/players`
