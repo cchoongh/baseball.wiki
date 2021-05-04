@@ -8,7 +8,7 @@
 | 5 | `GET /games/:id/current` | 해당 게임의 현재 상태가 전달된다 |
 | 6 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 | 선수의 정보가 request에 포함 | 
 | 7 | `POST /games/:id/score` | 공격팀에서 점수를 득했을 경우 | 득한 정보가 request에 포함 |
-| 8 | `POST /games/:id/ | 게임이 다음회차로 넘어갈 경우(공격/수비 바뀔경우) | 
+| 8 | `POST /games/:id/halfIngging | 게임이 다음회차로 넘어갈 경우(공격/수비 바뀔경우) | 
 | 9 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
 | 10 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
 
