@@ -66,13 +66,13 @@
 ## 4 `GET /games/:id/start`
 ```
 {   
-    "game_info" {
-         "current_inning": : 1,
+    "game_info" : {
+         "current_inning": 1,
          "frame" : "top"
     },
     "defense" : {
-         "name" : "hanwha"
-         "field" : "home" 
+         "name" : "hanwha",
+         "field" : "home",
          "score" : 0,
          "pitcher" : {
               "id" : 1, 
@@ -81,44 +81,44 @@
     },
     "offense" : {
         "name" : "doosan",
-        "field" : "away" 
+        "field" : "away",
         "score" : 0,
         "batters" : [
             {
                "id" : 10,
-               "name" : "호눅스",
+               "name" : "호눅스"
             },
             {
                "id" : 11,
-               "name" : "크롱",
+               "name" : "크롱"
             },
             {
                "id" : 12,
-               "name" : "제이케이",
+               "name" : "제이케이"
             },
             {
                "id" : 13,
-               "name" : "네이스",
+               "name" : "네이스"
             },
             {
                "id" : 14,
-               "name" : "디코",
+               "name" : "디코"
             },
             {
                "id" : 15,
-               "name" : "봉프",
+               "name" : "봉프"
             },
             {
                "id" : 16,
-               "name" : "햄버거",
+               "name" : "햄버거"
             },
             {
                "id" : 17,
-               "name" : "치킨",
+               "name" : "치킨"
             },
             {
                "id" : 18,
-               "name" : "피자콜라",
+               "name" : "피자콜라"
             }
          ]       
     }
