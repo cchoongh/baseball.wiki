@@ -4,13 +4,13 @@
 | 1 | `POST /users/:id` | userId로 로그인한다. | OAuth로 변경 예정 ( ex. userId = 1, 2, 3... ) |
 | 2 | `GET /matches` | 팀의 매칭 목록을 가져온다 | 
 | 3 | `POST /teams/:id` | 참여하고 싶은 팀을 선택한다. | teamId는 `GET /matches` 요청에서 확인할 수 있다, 가능여부가 boolean으로 오며, true(선택가능)일 경우 gameId도 함께 전달된다 |
-| 4 | `GET /games/:id/current` | 해당 게임의 현재 상태가 전달된다 |
-| 5 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 | 선수의 정보가 request에 포함 | 
-| 6 | `POST /games/:id/
-| 6 | `POST /games/:id/score` | 공격팀에서 점수를 득했을 경우 | 득한 정보가 request에 포함 |
-| 7 | `POST /games/:id/ | 게임이 다음회차로 넘어갈 경우(공격-수비 바뀔경우) | 
-| 8 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
-| 9 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
+| 4 | `GET /games/:id/start` | 해당 게임의 시작된다 |
+| 5 | `GET /games/:id/current` | 해당 게임의 현재 상태가 전달된다 |
+| 6 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 | 선수의 정보가 request에 포함 | 
+| 7 | `POST /games/:id/score` | 공격팀에서 점수를 득했을 경우 | 득한 정보가 request에 포함 |
+| 8 | `POST /games/:id/ | 게임이 다음회차로 넘어갈 경우(공격/수비 바뀔경우) | 
+| 9 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
+| 10 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
 
 ## 2. `GET /matches`
 ```
@@ -48,24 +48,29 @@
 ```
 
 ## 3 `POST /teams/{team_name}`
-- 참여 가능시 
+- 참여 가능시 (game_id 반환) 
 ```
+{
  "select_status": true,
- "game_id": 1
+ "id": 1
+}
 ```
 - 불가시 
 ```
+{
  "select_status" : false
+}
 ```
 
-## 4 `GET /games/:id/current`
+## 4 `GET /games/:id/start`
+```
 {   
     "game_info" {
          "current_inning": : 1,
          "frame" : "top"
     },
-    "defense_team" : {
-         "team_name" : "hanwha"
+    "defense" : {
+         "name" : "hanwha"
          "field" : "home" 
          "score" : 0,
          "pitcher" : {
@@ -73,17 +78,98 @@
               "name" : "김광진" 
           }
     },
-    "away_team" : {
-        "team_name" : "doosan",
+    "offense" : {
+        "name" : "doosan",
         "field" : "away" 
         "score" : 0,
-        "batter" : [
+        "batters" : [
             {
                "id" : 10,
-               "name" : "김광진",
+               "name" : "호눅스",
+            },
+            {
+               "id" : 11,
+               "name" : "크롱",
+            },
+            {
+               "id" : 12,
+               "name" : "제이케이",
+            },
+            {
+               "id" : 13,
+               "name" : "네이스",
+            },
+            {
+               "id" : 14,
+               "name" : "디코",
+            },
+            {
+               "id" : 15,
+               "name" : "봉프",
+            },
+            {
+               "id" : 16,
+               "name" : "햄버거",
+            },
+            {
+               "id" : 17,
+               "name" : "치킨",
+            },
+            {
+               "id" : 18,
+               "name" : "피자콜라",
             }
+         ]       
     }
 }
+```
+## 5 `GET /games/:id/current`
+```
+{   
+    "game_info" {
+         "current_inning": : 1,
+         "frame" : "top"
+    },
+    "defense" : {
+         "name" : "hanwha"
+         "field" : "home" 
+         "score" : 0,
+         "pitcher" : {
+              "id" : 1, 
+              "name" : "김광진" 
+          }
+    },
+    "offense" : {
+        "name" : "doosan",
+        "field" : "away" 
+        "score" : 0,
+    }
+}
+```
+## 6 `POST /games/:id/pitch` 
+- request (타자 선수id) 
+```
+{
+   "id" : 1
+}
+```
+- response (스트라이크(STRIKE), 볼(BALL), 안타(HIT)) 
+```
+{
+  "result" : "BALL"  
+}
+```
+
+## 7 `POST /games/:id/score`
+- request (teamId) 
+```
+{
+  "id" :  1,
+  "score" : 1
+}
+```
+
+
 
 - 득점 했을 때 점수 득점 -> 
 - 게임 아웃 요청 있을 때 -> 
