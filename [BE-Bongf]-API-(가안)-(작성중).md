@@ -1,3 +1,10 @@
+## 예상 시나리오 (FE쪽) 
+- 2 (팀의 매칭 목록 가져온다)
+- 3 (참여하고 싶은 선택한다) 
+- 4 (3에서 true가 오면 start를 한다) 
+- 5 (처음 선수 목록과 정보를 받는다 )
+- 6 (피치의 결과를 전달한다) (여러번 반복한다) 
+- 7 (회차 전환의 경우 정보를 전달하면 다음 회차의 정보를 받는다) 
 ***
 | 번호 | URL | 기능 | 설명 |
 | ---------------------- | ------------------------- | -------------------------- | ------------------------- |
@@ -5,15 +12,13 @@
 | 2 | `GET /matches` | 팀의 매칭 목록을 가져온다 | 
 | 3 | `POST /teams/:id` | 참여하고 싶은 팀을 선택한다. | teamId는 `GET /matches` 요청에서 확인할 수 있다, 가능여부가 boolean으로 오며, true(선택가능)일 경우 gameId도 함께 전달된다 |
 | 4 | `GET /games/:id/start` | 해당 게임의 시작된다 |
-| 5 | `GET /games/:id/current` | 해당 게임의 현재 상태가 전달된다 |
-| 6 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 | 선수의 정보가 request에 포함 | 
-| 7 | `POST /games/:id/out` | 선수가 아웃되었을 경우 | 선수의 정보가 request에 포함 | 
-| 8 | `POST /games/:id/score` | 공격팀에서 점수를 득했을 경우 | 득한 정보가 request에 포함 |
-| 9 | `POST /games/:id/halfInning | 게임이 다음회차로 넘어갈 경우(공격/수비 바뀔경우) | 
-| 10 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
-| 11 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
+| 5 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 | 게임판 정보가 request에 포함 | 
+| 6 | `POST /games/:id/halfInning | 게임이 다음회차로 넘어갈 경우(공격/수비 바뀔경우) | 
+| 7 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
+| 8 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
 
 ## 2. `GET /matches`
+- response
 ```
 {   
     "matches" : [
@@ -49,6 +54,7 @@
 ```
 
 ## 3 `POST /teams/{team_name}`
+- response
 - 참여 가능시 (game_id 반환) 
 ```
 {
@@ -64,13 +70,15 @@
 ```
 
 ## 4 `GET /games/:id/start`
+- response
 ```
 {   
     "game_info" : {
+         "id" : 1
          "current_inning": 1,
          "frame" : "top"
     },
-    "defense" : {
+    "fielding_team" : {
          "name" : "hanwha",
          "field" : "home",
          "score" : 0,
@@ -79,7 +87,7 @@
               "name" : "김광진" 
           }
     },
-    "offense" : {
+    "batting_team" : {
         "name" : "doosan",
         "field" : "away",
         "score" : 0,
@@ -124,94 +132,110 @@
     }
 }
 ```
-
 ## 5. `POST /games/:id/pitch`
-- request
+- request (pitch 후 총 결과가 request로 전달된다) 
 ```
-"선수_id" (이 선수 아이에 따라서 우리가 타석을 계산) 
-   "결과(ball, strike, 안타인지)" (안타갯수 계산) 
-   "아웃여부" (아웃을 개산) 
-결과 : "groundStatus" : strike 몇 개, ball 몇개, out 몇개"
-결과2 : 타석 누가 / 1루 누가 / 2루 누가 / 3루 누가 
+{
+  "player" : {
+      "id" : 4,
+      "pitch_result" : "STRIKE"
+      "out" : true
+   },
+   "ground_info" : {
+        "strike" : 1,
+        "ball" : 1,
+        "out" : 3 
+    },
+    "base": {
+        "first" : 1,
+        "second" : 2,
+        "third" : null
+    }
+    "score": {
+        "fielding_team" : 2,
+        "batting_team" : 1
+    }
 ```
-
-## 5 `GET /games/:id/current`
+## 6. `POST /games/:id/halfInning`
+- request 
 ```
 {   
     "game_info" {
+         "id" : 1
          "current_inning": : 1,
+         "frame" : "bottom"
+    },
+    "fielding_team" : {
+         "score" : 1,
+    },
+    "batting_team" : {
+        "score" : 0,
+    }
+}
+```  
+- respone 
+```
+{   
+    "game_info" : {
+         "id" : 2
+         "current_inning": 1,
          "frame" : "top"
     },
-    "defense" : {
-         "name" : "hanwha"
-         "field" : "home" 
+    "fielding_team" : {
+         "name" : "doosan",
+         "field" : "away",
          "score" : 0,
          "pitcher" : {
               "id" : 1, 
               "name" : "김광진" 
           }
     },
-    "offense" : {
-        "name" : "doosan",
-        "field" : "away" 
-        "score" : 0,
-    }
-}
-```
-## 6 `POST /games/:id/pitch` 
-- request (타자 선수id) 
-```
-{
-   "id" : 1
-}
-```
-- response (스트라이크(STRIKE), 볼(BALL), 안타(HIT)) 
-```
-{
-  "result" : "BALL"  
-}
-```
-
-## 7. `POST /games/:id/out`  
-```
-{
-  "id" :  1
-}
-```
-
-## 8. `POST /games/:id/score`
-- request (teamId) 
-```
-{
-  "id" :  1,
-  "score" : 1
-}
-```
-## 9. `POST /games/:id/halfInning`
-```
-{   
-    "game_info" {
-         "current_inning": : 1,
-         "frame" : "bottom"
-    },
-    "defense" : {
-         "name" : "doosan"
-         "field" : "away" 
-         "score" : 1,
-         "pitcher" : {
-              "id" : 1, 
-              "name" : "김광진" 
-          }
-    },
-    "offense" : {
+    "batting_team" : {
         "name" : "hanwha",
-        "field" : "home" 
+        "field" : "home",
         "score" : 0,
+        "batters" : [
+            {
+               "id" : 10,
+               "name" : "호눅스"
+            },
+            {
+               "id" : 11,
+               "name" : "크롱"
+            },
+            {
+               "id" : 12,
+               "name" : "제이케이"
+            },
+            {
+               "id" : 13,
+               "name" : "네이스"
+            },
+            {
+               "id" : 14,
+               "name" : "디코"
+            },
+            {
+               "id" : 15,
+               "name" : "봉프"
+            },
+            {
+               "id" : 16,
+               "name" : "햄버거"
+            },
+            {
+               "id" : 17,
+               "name" : "치킨"
+            },
+            {
+               "id" : 18,
+               "name" : "피자콜라"
+            }
+         ]       
     }
 }
-```  
-
-
+```
+```
 ## 수정내용 
 - 1) 공격의 경우에도 현재상태를 보여주는 방식이 되어 둘다 같은 url을 사용할 수 있을 것 같다 
    - 단, 어떻게 시간차를 두고 공격 게임을 아웃될 때까지 진행할지는 미해결 
