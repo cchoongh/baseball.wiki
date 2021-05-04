@@ -7,10 +7,11 @@
 | 4 | `GET /games/:id/start` | 해당 게임의 시작된다 |
 | 5 | `GET /games/:id/current` | 해당 게임의 현재 상태가 전달된다 |
 | 6 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 | 선수의 정보가 request에 포함 | 
-| 7 | `POST /games/:id/score` | 공격팀에서 점수를 득했을 경우 | 득한 정보가 request에 포함 |
-| 8 | `POST /games/:id/halfInning | 게임이 다음회차로 넘어갈 경우(공격/수비 바뀔경우) | 
-| 9 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
-| 10 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
+| 7 | `POST /games/:id/out` | 선수가 아웃되었을 경우 | 선수의 정보가 request에 포함 | 
+| 8 | `POST /games/:id/score` | 공격팀에서 점수를 득했을 경우 | 득한 정보가 request에 포함 |
+| 9 | `POST /games/:id/halfInning | 게임이 다음회차로 넘어갈 경우(공격/수비 바뀔경우) | 
+| 10 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
+| 11 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
 
 ## 2. `GET /matches`
 ```
@@ -160,7 +161,14 @@
 }
 ```
 
-## 7 `POST /games/:id/score`
+## 7. `POST /games/:id/out`  
+```
+{
+  "id" :  1
+}
+```
+
+## 8. `POST /games/:id/score`
 - request (teamId) 
 ```
 {
@@ -168,7 +176,7 @@
   "score" : 1
 }
 ```
-## 8 `POST /games/:id/halfInning`
+## 9. `POST /games/:id/halfInning`
 ```
 {   
     "game_info" {
@@ -193,12 +201,9 @@
 ```  
 
 
-- 득점 했을 때 점수 득점 -> 
-- 게임 아웃 요청 있을 때 -> 
 
-
-- 우리과 관리할 데이터 : 몇회말 멸최초 / 회차별 점수 // 선수별 타율 
-- 우리가 몰라도 되는 것 : 주자들 어디에 있나. SBO 각각 몇 개 있는가 
+- 백엔드 관리할 데이터 : 몇회말 몇회초 / 회차별 점수 / 선수별 타율 
+- 백엔드가 몰라도 되는 것 : 주자들 어디에 있나. SBO 각각 몇 개 있는가 
 
 
 ## 수정내용 
