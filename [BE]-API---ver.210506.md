@@ -26,7 +26,9 @@ ex) 팀 매칭 목록 가져오기 : `https://04e1da81-9181-4cf8-8346-4d3fbe5479
 | ---------------------- | ------------------------- | -------------------------- | ------------------------- |
 | 2 | `GET /matches` | 팀의 매칭 목록을 가져온다 | 
 | 3 | `POST /teams/1` | team_id가 1번인 팀으로 플레이하도록 선택한다 |
-| 4 | `GET /games/1/start` | 게임을 시작한다 (game_id=1) |
+| 4-1 | `GET /games/1/start` | 게임을 시작한다 (game_id=1) |
+| 4-2 | `GET /games/2/start` | 게임을 시작한다 (game_id=2) |
+| 4-3 | `GET /games/3/start` | 게임을 시작한다 (game_id=3) |
 | 5 | `POST /games/1/pitch` | (수비)1번 팀으로서 pitch를 진행한다 | | 
 | 6 | `POST /games/1/half_inning` | 게임이 다음회차로 넘어간다 | 
 
