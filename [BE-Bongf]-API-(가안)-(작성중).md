@@ -24,30 +24,34 @@
         {
            "id" : 1,
            "home" :  {
-               "name" : "hanwha"
-
+               "name" : "hanwha",
+               "selected" : false
             },
             "away" : {
-                "name" : "doosan"
-                "user" : true/false 
+                "name" : "doosan",
+                "selected" : true
              },
         },
         {
             "id" : 2,
             "home" :  {
-                "name" : "kia"
+                "name" : "kia",
+                "selected" : true
             },
             "away" : {
-                "name" : "samsung"
+                "name" : "samsung",
+                "selected" : true
             },
         },
         {
             "id" : 3,
             "home" : {
-                "team_name" : "lotte"
+                "team_name" : "lotte",
+                "selected" : true
             }
             "away" : {
-                "team_name" : "lg"
+                "team_name" : "lg",
+                "selected" : true           
             }
         }
     ]
@@ -86,12 +90,54 @@
          "pitcher" : {
               "id" : 1, 
               "name" : "김광진" 
+         "batters" : [
+            {
+               "id" : 1,
+               "name" : "김광진"
+            },
+            {
+               "id" : 2,
+               "name" : "크롱롱"
+            },
+            {
+               "id" : 3,
+               "name" : "제이세이"
+            },
+            {
+               "id" : 4,
+               "name" : "나이스"
+            },
+            {
+               "id" : 5,
+               "name" : "디코파기"
+            },
+            {
+               "id" : 6,
+               "name" : "봉프라이팬"
+            },
+            {
+               "id" : 7,
+               "name" : "햄버거지"
+            },
+            {
+               "id" : 8,
+               "name" : "치킨더가든"
+            },
+            {
+               "id" : 9,
+               "name" : "피자콜라면"
+            }
+         ]       
           }
     },
     "batting_team" : {
         "name" : "doosan",
         "field" : "away",
         "score" : 0,
+        "pitcher" : {
+             ​"id" : 10, 
+             ​"name" : "호눅스" 
+         ​}
         "batters" : [
             {
                "id" : 10,
@@ -137,7 +183,7 @@
 - request (pitch 후 총 결과가 request로 전달된다) 
 ```
 {
-  "player" : {
+  "batter" : {
       "id" : 4,
       "pitch_result" : "STRIKE"
       "out" : true
@@ -157,7 +203,7 @@
         "batting_team" : 1
     }
 ```
-## 6. `POST /games/:id/halfInning`
+## 6. `POST /games/:id/half_inning`
 - request 
 ```
 {   
@@ -195,52 +241,11 @@
         "name" : "hanwha",
         "field" : "home",
         "score" : 0,
-        "batters" : [
-            {
+        "batter" : {
                "id" : 10,
                "name" : "호눅스"
             },
-            {
-               "id" : 11,
-               "name" : "크롱"
-            },
-            {
-               "id" : 12,
-               "name" : "제이케이"
-            },
-            {
-               "id" : 13,
-               "name" : "네이스"
-            },
-            {
-               "id" : 14,
-               "name" : "디코"
-            },
-            {
-               "id" : 15,
-               "name" : "봉프"
-            },
-            {
-               "id" : 16,
-               "name" : "햄버거"
-            },
-            {
-               "id" : 17,
-               "name" : "치킨"
-            },
-            {
-               "id" : 18,
-               "name" : "피자콜라"
-            }
-         ]       
+          
     }
 }
 ```
-```
-## 수정내용 
-- 1) 공격의 경우에도 현재상태를 보여주는 방식이 되어 둘다 같은 url을 사용할 수 있을 것 같다 
-   - 단, 어떻게 시간차를 두고 공격 게임을 아웃될 때까지 진행할지는 미해결 
-   - 일단은 get 요청을 하는 것을 할 때마다 공격팀에서 하는 pitch로 생각 
-
-- 게임 매칭된 사용자 외 다른 사용자가 접근시 -> 로그인 세션 확인으로 해결 
-- 순서에 어긋난 게임 접근시 (ex. 공격 상태인데 defense 요청을 날릴 경우) 방어 로직 필요할 것으로 보입니다. 
