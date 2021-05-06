@@ -40,10 +40,12 @@
         {
            "id" : 1,
            "home" :  {
+               "id" ": 1,
                "name" : "hanwha",
                "selected" : false
             },
             "away" : {
+                "id" ": 2,
                 "name" : "doosan",
                 "selected" : true
              }
@@ -51,10 +53,12 @@
         {
             "id" : 2,
             "home" :  {
+                "id" ": 3,
                 "name" : "kia",
                 "selected" : true
             },
             "away" : {
+                "id" ": 4,
                 "name" : "samsung",
                 "selected" : true
             }
@@ -62,10 +66,12 @@
         {
             "id" : 3,
             "home" : {
+                "id" ": 5,
                 "team_name" : "lotte",
                 "selected" : true
             },
             "away" : {
+                "id" ": 6,
                 "team_name" : "lg",
                 "selected" : true           
             }
