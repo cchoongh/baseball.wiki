@@ -20,15 +20,15 @@
 ## 💁‍♂️ Mock API 주소 : [https://04e1da81-9181-4cf8-8346-4d3fbe5479ff.mock.pstmn.io](https://04e1da81-9181-4cf8-8346-4d3fbe5479ff.mock.pstmn.io)
 
 ### Sample API
+**위의 Mock API 주소 뒤에 아래 샘플 URL을 붙여 요청하시면 됩니다**
+ex) 팀 매칭 목록 가져오기 : `https://04e1da81-9181-4cf8-8346-4d3fbe5479ff.mock.pstmn.io/matches`
 | 번호 | URL | 기능 | 설명 |
 | ---------------------- | ------------------------- | -------------------------- | ------------------------- |
 | 2 | `GET /matches` | 팀의 매칭 목록을 가져온다 | 
-| 3 | `POST /teams/:id` | 참여하고 싶은 팀을 선택한다. | teamId는 `GET /matches` 요청에서 확인할 수 있다, 가능여부가 boolean으로 오며, true(선택가능)일 경우 gameId도 함께 전달된다 |
-| 4 | `GET /games/:id/start` | 해당 게임의 시작된다 |
-| 5 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 | 게임판 정보가 request에 포함 | 
-| 6 | `POST /games/:id/halfInning | 게임이 다음회차로 넘어갈 경우(공격/수비 바뀔경우) | 
-| 7 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
-| 8 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
+| 3 | `POST /teams/1` | team_id가 1번인 팀으로 플레이하도록 선택한다 |
+| 4 | `GET /games/1/start` | 게임을 시작한다 (game_id=1) |
+| 5 | `POST /games/1/pitch` | (수비)1번 팀으로서 pitch를 진행한다 | | 
+| 6 | `POST /games/1/half_inning | 게임이 다음회차로 넘어간다 | 
 
 
 
@@ -67,12 +67,12 @@
             "id" : 3,
             "home" : {
                 "id" ": 5,
-                "name" : "lotte",
+                "team_name" : "lotte",
                 "selected" : true
             },
             "away" : {
                 "id" ": 6,
-                "name" : "lg",
+                "team_name" : "lg",
                 "selected" : true           
             }
         }
