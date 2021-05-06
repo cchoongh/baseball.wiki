@@ -25,9 +25,11 @@
            "id" : 1,
            "home" :  {
                "name" : "hanwha"
+
             },
             "away" : {
                 "name" : "doosan"
+                "user" : true/false 
              },
         },
         {
@@ -58,7 +60,7 @@
 ```
 {
  "select_status": true,
- "id": 1
+ "game_id": 1
 }
 ```
 - 불가시 
