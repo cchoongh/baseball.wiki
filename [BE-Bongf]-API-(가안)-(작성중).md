@@ -210,7 +210,7 @@ ex) 팀 매칭 목록 가져오기 : `https://04e1da81-9181-4cf8-8346-4d3fbe5479
       "pitch_result" : "STRIKE",
       "out" : true
    },
-   "ground_info" : {
+   "ball_count" : {
         "strike" : 1,
         "ball" : 1,
         "out" : 3 
