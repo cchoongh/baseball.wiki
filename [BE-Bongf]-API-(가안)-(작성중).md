@@ -30,7 +30,7 @@
             "away" : {
                 "name" : "doosan",
                 "selected" : true
-             },
+             }
         },
         {
             "id" : 2,
@@ -41,14 +41,14 @@
             "away" : {
                 "name" : "samsung",
                 "selected" : true
-            },
+            }
         },
         {
             "id" : 3,
             "home" : {
                 "team_name" : "lotte",
                 "selected" : true
-            }
+            },
             "away" : {
                 "team_name" : "lg",
                 "selected" : true           
@@ -79,7 +79,7 @@
 ```
 {   
     "game_info" : {
-         "id" : 1
+         "id" : 1,
          "current_inning": 1,
          "frame" : "top"
     },
@@ -90,6 +90,7 @@
          "pitcher" : {
               "id" : 1, 
               "name" : "김광진" 
+         },
          "batters" : [
             {
                "id" : 1,
@@ -128,7 +129,6 @@
                "name" : "피자콜라면"
             }
          ]       
-          }
     },
     "batting_team" : {
         "name" : "doosan",
@@ -137,7 +137,7 @@
         "pitcher" : {
              ​"id" : 10, 
              ​"name" : "호눅스" 
-         ​}
+         },
         "batters" : [
             {
                "id" : 10,
@@ -185,7 +185,7 @@
 {
   "batter" : {
       "id" : 4,
-      "pitch_result" : "STRIKE"
+      "pitch_result" : "STRIKE",
       "out" : true
    },
    "ground_info" : {
@@ -197,26 +197,27 @@
         "first" : 1,
         "second" : 2,
         "third" : null
-    }
+    },
     "score": {
         "fielding_team" : 2,
         "batting_team" : 1
     }
+}
 ```
 ## 6. `POST /games/:id/half_inning`
 - request 
 ```
 {   
-    "game_info" {
-         "id" : 1
-         "current_inning": : 1,
+    "game_info" : {
+         "id" : 1,
+         "current_inning": 1,
          "frame" : "bottom"
     },
     "fielding_team" : {
-         "score" : 1,
+         "score" : 1
     },
     "batting_team" : {
-        "score" : 0,
+        "score" : 0
     }
 }
 ```  
@@ -224,7 +225,7 @@
 ```
 {   
     "game_info" : {
-         "id" : 2
+         "id" : 2,
          "current_inning": 1,
          "frame" : "top"
     },
@@ -244,8 +245,7 @@
         "batter" : {
                "id" : 10,
                "name" : "호눅스"
-            },
-          
+            }
     }
 }
 ```
