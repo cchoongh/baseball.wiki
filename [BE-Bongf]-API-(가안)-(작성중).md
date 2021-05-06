@@ -67,12 +67,12 @@
             "id" : 3,
             "home" : {
                 "id" ": 5,
-                "team_name" : "lotte",
+                "name" : "lotte",
                 "selected" : true
             },
             "away" : {
                 "id" ": 6,
-                "team_name" : "lg",
+                "name" : "lg",
                 "selected" : true           
             }
         }
