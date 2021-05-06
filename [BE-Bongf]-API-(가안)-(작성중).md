@@ -16,6 +16,22 @@
 | 7 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
 | 8 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
 
+
+## 💁‍♂️ Mock API 주소 : [https://04e1da81-9181-4cf8-8346-4d3fbe5479ff.mock.pstmn.io](https://04e1da81-9181-4cf8-8346-4d3fbe5479ff.mock.pstmn.io)
+
+### Sample API
+| 번호 | URL | 기능 | 설명 |
+| ---------------------- | ------------------------- | -------------------------- | ------------------------- |
+| 2 | `GET /matches` | 팀의 매칭 목록을 가져온다 | 
+| 3 | `POST /teams/:id` | 참여하고 싶은 팀을 선택한다. | teamId는 `GET /matches` 요청에서 확인할 수 있다, 가능여부가 boolean으로 오며, true(선택가능)일 경우 gameId도 함께 전달된다 |
+| 4 | `GET /games/:id/start` | 해당 게임의 시작된다 |
+| 5 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 | 게임판 정보가 request에 포함 | 
+| 6 | `POST /games/:id/halfInning | 게임이 다음회차로 넘어갈 경우(공격/수비 바뀔경우) | 
+| 7 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
+| 8 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
+
+
+
 ## 2. `GET /matches`
 - response
 ```
