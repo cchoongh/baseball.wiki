@@ -82,7 +82,7 @@ ex) 팀 매칭 목록 가져오기 : `https://04e1da81-9181-4cf8-8346-4d3fbe5479
 }   
 ```
 
-## 3 `POST /teams/{team_name}`
+## 3 `POST /teams/:id`
 - response
 - 참여 가능시 (game_id 반환) 
 ```
