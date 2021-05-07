@@ -107,9 +107,9 @@ ex) 팀 매칭 목록 가져오기 : `https://04e1da81-9181-4cf8-8346-4d3fbe5479
          "current_inning": 1,
          "frame" : "top"
     },
-    "fielding_team" : {
+    "home" : {
          "name" : "hanwha",
-         "field" : "home",
+         "mode" : "fielding",
          "score" : 0,
          "pitcher" : {
               "id" : 1, 
@@ -154,9 +154,9 @@ ex) 팀 매칭 목록 가져오기 : `https://04e1da81-9181-4cf8-8346-4d3fbe5479
             }
          ]       
     },
-    "batting_team" : {
+    "away" : {
         "name" : "doosan",
-        "field" : "away",
+        "mode" : "batting",
         "score" : 0,
         "pitcher" : {
              ​"id" : 10, 
