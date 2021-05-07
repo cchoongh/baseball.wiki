@@ -69,12 +69,12 @@ ex) 팀 매칭 목록 가져오기 : `https://04e1da81-9181-4cf8-8346-4d3fbe5479
             "id" : 3,
             "home" : {
                 "id" ": 5,
-                "team_name" : "lotte",
+                "name" : "lotte",
                 "selected" : true
             },
             "away" : {
                 "id" ": 6,
-                "team_name" : "lg",
+                "name" : "lg",
                 "selected" : true           
             }
         }
