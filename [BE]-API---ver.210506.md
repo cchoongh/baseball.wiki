@@ -1,8 +1,9 @@
-## 예상 시나리오 (FE쪽) 
+## 예상 시나리오 
 - 2 (팀의 매칭 목록 가져온다)
 - 3 (참여하고 싶은 선택한다) 
 - 4 (3에서 true가 오면 start를 한다) / (처음 선수 목록과 정보를 받는다 )
 - 5 (피치의 결과를 전달한다) (여러번 반복한다) 
+- 5-2 (피치의 결과를 받는다) 
 - 6 (회차 전환의 경우 정보를 전달하면 다음 회차의 정보를 받는다) 
 ***
 | 번호 | URL | 기능 | 설명 |
@@ -12,6 +13,7 @@
 | 3 | `POST /games/:id/teams/:id` | 참여하고 싶은 팀을 선택한다. | 
 | 4 | `GET /games/:id/start` | 해당 게임의 시작된다 |
 | 5 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 | 게임판 정보가 request에 포함 | 
+| 5 -2 | `GET /games/:id/pitchResult` | pitch의 최신 결과를 받는다 |  
 | 6 | `POST /games/:id/halfInning | 게임이 다음회차로 넘어갈 경우(공격/수비 바뀔경우) | 
 | 7 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
 | 8 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
@@ -193,7 +195,7 @@ Success!
 }
 ```
 
-## 6. `GET /games/:id/pitchResult`
+## 5-2. `GET /games/:id/pitchResult`
 - response
 ```
 {
@@ -220,8 +222,8 @@ Success!
     }
 }
 ```  
-[아직 미완성] 
-## 7. `POST /games/:id/halfInning`
+
+## 7. `POST /games/:id/halfInning` [아직 미완성] 
 - response 
 ```
 {
