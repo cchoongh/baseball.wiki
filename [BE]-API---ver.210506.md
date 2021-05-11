@@ -7,14 +7,230 @@
 ***
 | 번호 | URL | 기능 | 설명 |
 | ---------------------- | ------------------------- | -------------------------- | ------------------------- |
-| 1 | `POST /users/:id` | userId로 로그인한다. | OAuth로 변경 예정 ( ex. userId = 1, 2, 3... ) |
-| 2 | `GET /matches` | 팀의 매칭 목록을 가져온다 | 
-| 3 | `POST /teams/:id` | 참여하고 싶은 팀을 선택한다. | teamId는 `GET /matches` 요청에서 확인할 수 있다, 가능여부가 boolean으로 오며, true(선택가능)일 경우 gameId도 함께 전달된다 |
+| 1 | `POST /users/:id` | userId로 로그인한다. | OAuth로 변경 예정 ( ex. userId = 1, 2, 3) |
+| 2 | `GET /games` | 팀의 매칭 목록을 가져온다 | 
+| 3 | `POST /games/:id/teams/:id` | 참여하고 싶은 팀을 선택한다. | 
 | 4 | `GET /games/:id/start` | 해당 게임의 시작된다 |
 | 5 | `POST /games/:id/pitch` | 수비팀에서 pitch를 눌렀을 경우 | 게임판 정보가 request에 포함 | 
 | 6 | `POST /games/:id/halfInning | 게임이 다음회차로 넘어갈 경우(공격/수비 바뀔경우) | 
 | 7 | `GET /games/:id/score` | 현재 진행되고 있는 상세 정보 얻기 | 
 | 8 | `GET /games/:id/players` | 선수명단팝업가져오기 | 
+
+## 1. : `POST /users/1`
+- user는 1,2,3 만 있는 상태 
+- reponse 
+```
+Success!
+```
+
+## 2. `GET /games`
+- response
+```
+[
+    {
+        "game_id": 1,
+        "home": {
+            "id": 2,
+            "name": "doosan",
+            "selected": false
+        },
+        "away": {
+            "id": 1,
+            "name": "hanwha",
+            "selected": false
+        }
+    },
+    {
+        "game_id": 2,
+        "home": {
+            "id": 4,
+            "name": "samsung",
+            "selected": false
+        },
+        "away": {
+            "id": 3,
+            "name": "kia",
+            "selected": false
+        }
+    },
+    {
+        "game_id": 3,
+        "home": {
+            "id": 1,
+            "name": "hanwha",
+            "selected": false
+        },
+        "away": {
+            "id": 5,
+            "name": "lotte",
+            "selected": false
+        }
+    }
+]
+```
+
+## 3 `POST /games/:id/teams/:id`  
+- response
+- 참여 가능시 
+```
+{
+    "status": "SELECT_OK",
+    "message": "팀이 선택되었습니다."
+}
+```
+- 불가시 
+```
+{
+    "status": "SELECT_FAIL",
+    "message": "이미 선택된 팀입니다. 다른 팀을 골라 주세요."
+}
+```
+
+## 4 `GET /games/:id/start`
+- 두 유저가 게임을 선택하지 않는 경우 에러 
+- response
+```
+{
+    "game_info": {
+        "id": 1,
+        "current_inning": 1,
+        "frame": "TOP"
+    },
+    "fielding_team": {
+        "id": 2,
+        "name": "doosan",
+        "score": 0,
+        "pitcher": {
+            "id": 4,
+            "name": "박치국",
+            "uniform_number": 4
+        },
+        "batters": [
+            {
+                "id": 4,
+                "name": "박치국",
+                "uniform_number": 4
+            },
+            {
+                "id": 5,
+                "name": "남호",
+                "uniform_number": 5
+            },
+            {
+                "id": 6,
+                "name": "홍건희",
+                "uniform_number": 6
+            }
+        ],
+        "team_type": "HOME"
+    },
+    "batting_team": {
+        "id": 1,
+        "name": "hanwha",
+        "score": 0,
+        "pitcher": {
+            "id": 1,
+            "name": "김종수",
+            "uniform_number": 1
+        },
+        "batters": [
+            {
+                "id": 1,
+                "name": "김종수",
+                "uniform_number": 1
+            },
+            {
+                "id": 2,
+                "name": "남지민",
+                "uniform_number": 2
+            },
+            {
+                "id": 3,
+                "name": "임준섭",
+                "uniform_number": 3
+            }
+        ],
+        "team_type": "AWAY"
+    }
+}
+```
+
+## 5. `POST /games/:id/pitch`
+- 수비팀 선수가 아닌 유저가 pitch시 에러 
+- request
+```
+{
+    "batter": {
+        "batter_id": 1,
+        "batter_name": "김종수",
+        "batter_uniform_number": 1,
+        "pitch_result": "STRIKE",
+        "is_out": true
+    },
+    "ball_count": {
+        "strike": 1,
+        "ball": 1,
+        "out": 3
+    },
+    "base": {
+        "first_base_player": 1,
+        "second_base_player": 2,
+        "third_base_player": 0
+    },
+    "score": {
+        "fielding_score": 2,
+        "batting_score": 1
+    }
+}
+```
+- response (respone 임시로 만들어둠, 삭제예정) 
+```
+{
+    "inning": 1,
+    "inning_type": "TOP",
+    "score": 1,
+    "end": false
+}
+```
+
+## 6. `GET /games/:id/pitchResult`
+- response
+```
+{
+    "batter": {
+        "batter_id": 1,
+        "batter_name": "김종수",
+        "batter_uniform_number": 1,
+        "pitch_result": "STRIKE",
+        "is_out": false
+    },
+    "ball_count": {
+        "strike": 1,
+        "ball": 1,
+        "out": 3
+    },
+    "base": {
+        "first_base_player": 1,
+        "second_base_player": 2,
+        "third_base_player": 0
+    },
+    "score": {
+        "fielding_score": 2,
+        "batting_score": 1
+    }
+}
+```  
+[아직 미완성] 
+## 7. `POST /games/:id/halfInning`
+- response 
+```
+{
+    "inning": 1,
+    "inning_type": "TOP",
+    "score": 1,
+    "end": false
+}
+```
 
 
 ## 💁‍♂️ Mock API 주소 : [https://04e1da81-9181-4cf8-8346-4d3fbe5479ff.mock.pstmn.io](https://04e1da81-9181-4cf8-8346-4d3fbe5479ff.mock.pstmn.io)
@@ -31,245 +247,3 @@ ex) 팀 매칭 목록 가져오기 : `https://04e1da81-9181-4cf8-8346-4d3fbe5479
 | 4-3 | `GET /games/3/start` | 게임을 시작한다 (game_id=3) |
 | 5 | `POST /games/1/pitch` | (수비)1번 팀으로서 pitch를 진행한다 | | 
 | 6 | `POST /games/1/half_inning` | 게임이 다음회차로 넘어간다 | 
-
-
-
-## 2. `GET /matches`
-- response
-```
-{   
-    "matches" : [
-        {
-           "id" : 1,
-           "home" :  {
-               "id" ": 1,
-               "name" : "hanwha",
-               "selected" : false
-            },
-            "away" : {
-                "id" ": 2,
-                "name" : "doosan",
-                "selected" : true
-             }
-        },
-        {
-            "id" : 2,
-            "home" :  {
-                "id" ": 3,
-                "name" : "kia",
-                "selected" : true
-            },
-            "away" : {
-                "id" ": 4,
-                "name" : "samsung",
-                "selected" : true
-            }
-        },
-        {
-            "id" : 3,
-            "home" : {
-                "id" ": 5,
-                "name" : "lotte",
-                "selected" : true
-            },
-            "away" : {
-                "id" ": 6,
-                "name" : "lg",
-                "selected" : true           
-            }
-        }
-    ]
-}   
-```
-
-## 3 `POST /teams/:id`
-- response
-- 참여 가능시 (game_id 반환) 
-```
-{
- "select_status": true,
- "game_id": 1
-}
-```
-- 불가시 
-```
-{
- "select_status" : false
-}
-```
-
-## 4 `GET /games/:id/start`
-- response
-```
-{   
-    "game_info" : {
-         "id" : 1,
-         "current_inning": 1,
-         "frame" : "top"
-    },
-    "home" : {
-         "name" : "hanwha",
-         "mode" : "fielding",
-         "score" : 0,
-         "pitcher" : {
-              "id" : 1, 
-              "name" : "김광진" 
-         },
-         "batters" : [
-            {
-               "id" : 1,
-               "name" : "김광진"
-            },
-            {
-               "id" : 2,
-               "name" : "크롱롱"
-            },
-            {
-               "id" : 3,
-               "name" : "제이세이"
-            },
-            {
-               "id" : 4,
-               "name" : "나이스"
-            },
-            {
-               "id" : 5,
-               "name" : "디코파기"
-            },
-            {
-               "id" : 6,
-               "name" : "봉프라이팬"
-            },
-            {
-               "id" : 7,
-               "name" : "햄버거지"
-            },
-            {
-               "id" : 8,
-               "name" : "치킨더가든"
-            },
-            {
-               "id" : 9,
-               "name" : "피자콜라면"
-            }
-         ]       
-    },
-    "away" : {
-        "name" : "doosan",
-        "mode" : "batting",
-        "score" : 0,
-        "pitcher" : {
-             ​"id" : 10, 
-             ​"name" : "호눅스" 
-         },
-        "batters" : [
-            {
-               "id" : 10,
-               "name" : "호눅스"
-            },
-            {
-               "id" : 11,
-               "name" : "크롱"
-            },
-            {
-               "id" : 12,
-               "name" : "제이케이"
-            },
-            {
-               "id" : 13,
-               "name" : "네이스"
-            },
-            {
-               "id" : 14,
-               "name" : "디코"
-            },
-            {
-               "id" : 15,
-               "name" : "봉프"
-            },
-            {
-               "id" : 16,
-               "name" : "햄버거"
-            },
-            {
-               "id" : 17,
-               "name" : "치킨"
-            },
-            {
-               "id" : 18,
-               "name" : "피자콜라"
-            }
-         ]       
-    }
-}
-```
-## 5. `POST /games/:id/pitch`
-- request (pitch 후 총 결과가 request로 전달된다) 
-```
-{
-  "batter" : {
-      "id" : 4,
-      "pitch_result" : "STRIKE",
-      "out" : true
-   },
-   "ball_count" : {
-        "strike" : 1,
-        "ball" : 1,
-        "out" : 3 
-    },
-    "base": {
-        "first" : 1,
-        "second" : 2,
-        "third" : null
-    },
-    "score": {
-        "fielding_team" : 2,
-        "batting_team" : 1
-    }
-}
-```
-## 6. `POST /games/:id/half_inning`
-- request 
-```
-{   
-    "game_info" : {
-         "id" : 1,
-         "current_inning": 1,
-         "frame" : "bottom"
-    },
-    "fielding_team" : {
-         "score" : 1
-    },
-    "batting_team" : {
-        "score" : 0
-    }
-}
-```  
-- respone 
-```
-{   
-    "game_info" : {
-         "id" : 2,
-         "current_inning": 1,
-         "frame" : "top"
-    },
-    "fielding_team" : {
-         "name" : "doosan",
-         "field" : "away",
-         "score" : 0,
-         "pitcher" : {
-              "id" : 1, 
-              "name" : "김광진" 
-          }
-    },
-    "batting_team" : {
-        "name" : "hanwha",
-        "field" : "home",
-        "score" : 0,
-        "batter" : {
-               "id" : 10,
-               "name" : "호눅스"
-            }
-    }
-}
-```
