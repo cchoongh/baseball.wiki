@@ -165,76 +165,112 @@ Success!
 - request
 ```
 {
+    "home_id": 1,
+    "away_id": 2,
+    "batting_team_id": 1,
+    "pitch_result": "strike", // strike, ball, out, hit
     "batter": {
-        "batter_id": 1,
-        "batter_name": "김종수",
-        "batter_uniform_number": 1,
-        "pitch_result": "STRIKE",
+        "player_id": 1,
+        "player_name": "김종수",
+        "player_uniform_number": 1,
         "is_out": true
     },
     "ball_count": {
         "strike": 1,
         "ball": 1,
-        "out": 3
+        "out": 2
     },
-    "base": {
-        "first_base_player": 1,
-        "second_base_player": 2,
-        "third_base_player": 0
-    },
+    "runners": [
+        {
+          playerId: 123,
+          mode: 
+        },
+     {
+          playerId: 123,
+          mode: 
+        },
+ ...
+    ],
     "score": {
-        "fielding_score": 2,
-        "batting_score": 1
+        "home_score": 2,
+        "away_score": 1
     }
-}
+  }
 ```
-- response (respone 임시로 만들어둠, 삭제예정) 
-```
-{
-    "inning": 1,
-    "inning_type": "TOP",
-    "score": 1,
-    "end": false
-}
-```
+- response
 
 ## 5-2. `GET /games/:id/pitchResult`
 - response
 ```
 {
+    "home_id": 1,
+    "away_id": 2,
+    "batting_team_id": 1,
+    "pitch_result": "strike", // strike, ball, out, hit
     "batter": {
-        "batter_id": 1,
-        "batter_name": "김종수",
-        "batter_uniform_number": 1,
-        "pitch_result": "STRIKE",
-        "is_out": false
+        "player_id": 1,
+        "player_name": "김종수",
+        "player_uniform_number": 1,
+        "is_out": true
     },
     "ball_count": {
         "strike": 1,
         "ball": 1,
-        "out": 3
+        "out": 2
     },
-    "base": {
-        "first_base_player": 1,
-        "second_base_player": 2,
-        "third_base_player": 0
-    },
+    "runners": [
+        {
+          playerId: 123,
+          mode: 
+        },
+     {
+          playerId: 123,
+          mode: 
+        },
+ ...
+    ],
     "score": {
-        "fielding_score": 2,
-        "batting_score": 1
+        "home_score": 2,
+        "away_score": 1
     }
-}
+  }
 ```  
 
-## 7. `POST /games/:id/halfInning` [아직 미완성] 
-- response 
+## 7. `POST /games/:id/halfInning`
+- request
 ```
 {
-    "inning": 1,
-    "inning_type": "TOP",
-    "score": 1,
-    "end": false
-}
+    "home_id": 1,
+    "away_id": 2,
+    "batting_team_id": 1,
+    "pitch_result": "strike", // strike, ball, out, hit
+    "batter": {
+        "player_id": 1,
+        "player_name": "김종수",
+        "player_uniform_number": 1,
+        "is_out": true
+    },
+    "ball_count": {
+        "strike": 1,
+        "ball": 1,
+        "out": 2
+    },
+    "runners": [
+        {
+          playerId: 123,
+          mode: 
+        },
+     {
+          playerId: 123,
+          mode: 
+        },
+ ...
+    ],
+    "score": {
+        "home_score": 2,
+        "away_score": 1
+    }
+  }}
 ```
 
 
