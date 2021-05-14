@@ -53,79 +53,32 @@ Success!
 
 - response
 
-## 5-2. `GET /games/:id/pitchResult`
+## 6. POST `/games/{gameId}/pitch`
 - response
 ```
-{
-    "home_id": 1,
-    "away_id": 2,
-    "batting_team_id": 1,
-    "pitch_result": "strike", // strike, ball, out, hit
-    "batter": {
-        "player_id": 1,
-        "player_name": "김종수",
-        "player_uniform_number": 1,
-        "is_out": true
-    },
-    "ball_count": {
-        "strike": 1,
-        "ball": 1,
-        "out": 2
-    },
-    "runners": [
-        {
-          playerId: 123,
-          mode: 
-        },
-     {
-          playerId: 123,
-          mode: 
-        },
- ...
-    ],
-    "score": {
-        "home_score": 2,
-        "away_score": 1
-    }
-  }
+
 ```  
 
-## 7. `POST /games/:id/halfInning`
+## 7. GET `/games/{gameId}/pitchResult`
 - request
 ```
-{
-    "home_id": 1,
-    "away_id": 2,
-    "batting_team_id": 1,
-    "pitch_result": "strike", // strike, ball, out, hit
-    "batter": {
-        "player_id": 1,
-        "player_name": "김종수",
-        "player_uniform_number": 1,
-        "is_out": true
-    },
-    "ball_count": {
-        "strike": 1,
-        "ball": 1,
-        "out": 2
-    },
-    "runners": [
-        {
-          playerId: 123,
-          mode: 
-        },
-     {
-          playerId: 123,
-          mode: 
-        },
- ...
-    ],
-    "score": {
-        "home_score": 2,
-        "away_score": 1
-    }
-  }}
+
 ```
+
+## 8. GET `/games/{gameId}/score`
+
+## 9. GET `/games/{gameId}/pa`
+
+## 10. POST `/games/{gameId}/halfInning`
+
+## 11. POST `/games/{gameId}/end`
+
+## 12. POST `/games/{gameId}/batterRecord`
+
+## 13. GET `/games/{gameID}/batterBoard`
+
+
+---
 
 
 ## 💁‍♂️ Mock API 주소 : [https://04e1da81-9181-4cf8-8346-4d3fbe5479ff.mock.pstmn.io](https://04e1da81-9181-4cf8-8346-4d3fbe5479ff.mock.pstmn.io)
