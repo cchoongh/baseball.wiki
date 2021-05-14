@@ -28,16 +28,19 @@
 
 ## 1. POST `/users/{userId}`
 - user는 1,2,3 만 있는 상태 
-- reponse 
+- request
+- response 
 ```
 Success!
 ```
 
 ## 2. GET `/games`
-
+- request
+- response 
 
 ## 3. POST `/games/{gameId}/teams/{teamId}`
-- response
+- request
+- response 
 - 참여 가능시 
 
 - 불가시 
@@ -45,38 +48,51 @@ Success!
 
 ## 4. PUT `/games/{gameId}/teams/{teamId}`
 - 두 유저가 게임을 선택하지 않는 경우 에러 
-- response
+- request
+- response 
 
 
 ## 5. GET `/games/{gameId}/start`
 - request
-
-- response
+- response 
 
 ## 6. POST `/games/{gameId}/pitch`
-- response
+- request
+- response 
 ```
 
 ```  
 
 ## 7. GET `/games/{gameId}/pitchResult`
 - request
+- response 
 ```
 
 ```
 
 ## 8. GET `/games/{gameId}/score`
+- request
+- response 
 
 ## 9. GET `/games/{gameId}/pa`
+- request
+- response 
 
 ## 10. POST `/games/{gameId}/halfInning`
+- request
+- response 
 
 ## 11. POST `/games/{gameId}/end`
+- request
+- response 
 
 ## 12. POST `/games/{gameId}/batterRecord`
+- request
+- response 
 
 ## 13. GET `/games/{gameID}/batterBoard`
-
+- request
+- response 
 
 ---
 
